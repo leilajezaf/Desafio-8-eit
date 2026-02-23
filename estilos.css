@@ -1,0 +1,434 @@
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --color-primario: #4a6fa5;
+    --color-primario-oscuro: #3d5d8a;
+    --color-secundario: #6c757d;
+    --color-exito: #28a745;
+    --color-peligro: #dc3545;
+    --color-advertencia: #ffc107;
+    --color-fondo: #7c7c91;
+    --color-tarjeta: #b8b4b4;
+    --color-texto: #333333;
+    --color-texto-claro: #6c757d;
+    --sombra: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --sombra-hover: 0 8px 15px rgba(0, 0, 0, 0.15);
+    --radio-borde: 12px;
+    --transicion: all 0.3s ease;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Encabezado */
+.encabezado {
+    text-align: center;
+    padding: 30px 20px;
+    margin-bottom: 20px;
+}
+
+.encabezado h1 {
+    font-size: 2.5rem;
+    color: var(--color-primario-oscuro);
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.encabezado h1 i {
+    font-size: 3rem;
+    color: var(--color-tarjeta);
+}
+
+.subtitulo {
+    color: var(--color-tarjeta);
+    font-size: 1.5rem;
+    width: 105%;
+}
+
+
+/* Contenido principal */
+.contenido-principal {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* Tarjetas */
+.tarjeta-formulario,
+.tarjeta-lista {
+    background: var(--color-tarjeta);
+    border-radius: var(--radio-borde);
+    box-shadow: var(--sombra);
+    padding: 30px;
+    transition: var(--transicion);
+}
+
+.tarjeta-formulario:hover,
+.tarjeta-lista:hover {
+    box-shadow: var(--sombra-hover);
+}
+
+/* Títulos de sección */
+.seccion-formulario h2,
+.seccion-lista h2 {
+    color: var(--color-primario);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--color-fondo);
+}
+
+/* Formulario */
+.grupo-formulario {
+    margin-bottom: 20px;
+}
+
+.grupo-formulario label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.grupo-formulario input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transicion);
+    background-color: #fafafa;
+}
+
+.grupo-formulario input:focus {
+    outline: none;
+    border-color: var(--color-primario);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 51, 83, 0.1);
+}
+
+.grupo-formulario input::placeholder {
+    color: #353434;
+}
+
+.mensaje-error {
+    display: block;
+    color: var(--color-peligro);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 20px;
+}
+
+/* Botones */
+.botones-formulario {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicion);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.grupo-formulario label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre icono y texto */
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-texto);
+}
+
+.grupo-formulario label i {
+    font-size: 1rem;
+    color: var(--color-primario);
+    width: 20px; /* Ancho fijo para alineación */
+    text-align: center;
+}
+
+.btn-primario {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+.btn-primario:hover {
+    background-color: var(--color-primario-oscuro);
+    transform: translateY(-2px);
+}
+
+.btn-secundario {
+    background-color: var(--color-secundario);
+    color: white;
+}
+
+.btn-secundario:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+}
+
+.btn-editar {
+    background-color: var(--color-advertencia);
+    color: #333;
+}
+
+.btn-editar:hover {
+    background-color: #e0a800;
+}
+
+.btn-eliminar {
+    background-color: var(--color-peligro);
+    color: white;
+}
+
+.btn-eliminar:hover {
+    background-color: #c82333;
+}
+
+/* Lista de contactos */
+.encabezado-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--color-fondo);
+}
+
+.encabezado-lista h2 {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.contador-contactos {
+    background-color: var(--color-primario);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.mensaje-vacio {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--color-texto-claro);
+}
+
+.icono-grande {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.texto-pequeño {
+    font-size: 0.9rem;
+    margin-top: 10px;
+}
+
+.lista-contactos {
+    list-style: none;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+/* Elementos de contacto */
+.contacto-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 15px;
+    background-color: var(--color-fondo);
+    border-radius: 10px;
+    transition: var(--transicion);
+    animation: aparecer 0.3s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.contacto-item:hover {
+    background-color: #e8ecf1;
+    transform: translateX(5px);
+}
+
+.info-contacto {
+    flex: 1;
+}
+
+.info-contacto h3 {
+    color: var(--color-texto);
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.info-contacto p {
+    color: var(--color-texto-claro);
+    font-size: 0.9rem;
+    margin-bottom: 3px;
+}
+
+.info-contacto .email {
+    color: var(--color-primario);
+}
+
+.acciones-contacto {
+    display: flex;
+    gap: 8px;
+}
+
+.acciones-contacto button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transicion);
+}
+
+/* Notificaciones */
+.contenedor-notificaciones {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notificacion {
+    padding: 15px 25px;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    box-shadow: var(--sombra);
+    animation: deslizar 0.3s ease;
+    max-width: 350px;
+}
+
+@keyframes deslizar {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notificacion-exito {
+    background-color: var(--color-exito);
+}
+
+.notificacion-error {
+    background-color: var(--color-peligro);
+}
+
+.notificacion-info {
+    background-color: var(--color-primario);
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .contenido-principal {
+        grid-template-columns: 1fr;
+    }
+    
+    .encabezado h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .contenedor-principal {
+        padding: 15px;
+    }
+    
+    .tarjeta-formulario,
+    .tarjeta-lista {
+        padding: 20px;
+    }
+    
+    .encabezado h1 {
+        font-size: 1.8rem;
+    }
+    
+    .contacto-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .acciones-contacto {
+        margin-top: 15px;
+        width: 100%;
+        justify-content: flex-end;
+    }
+    
+    .botones-formulario {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+}
+
+/* Scrollbar personalizado */
+.lista-contactos::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lista-contactos::-webkit-scrollbar-track {
+    background: var(--color-fondo);
+    border-radius: 4px;
+}
+
+.lista-contactos::-webkit-scrollbar-thumb {
+    background: var(--color-primario);
+    border-radius: 4px;
+}
+
+.lista-contactos::-webkit-scrollbar-thumb:hover {
+    background: var(--color-primario-oscuro);
+}
